@@ -1,0 +1,22 @@
+llm:
+  provider: anthropic
+  model: claude-sonnet-4-6
+  max_tokens: 2000
+  temperature: 0.7
+
+rag:
+  embedding_model: all-MiniLM-L6-v2
+  chunk_size: 500
+  chunk_overlap: 50
+  top_k: 3
+
+market_data:
+  cache_ttl: 300           # seconds (5 minutes)
+  primary_source: yfinance
+  alpha_vantage_base_url: https://www.alphavantage.co/query
+
+app:
+  title: AI Finance Assistant
+  port: 8501
+  debug: false
+  log_level: INFO
