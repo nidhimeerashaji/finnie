@@ -32,8 +32,8 @@ logger = logging.getLogger(__name__)
 
 # ─── Page configuration ────────────────────────────────────────────────────────
 st.set_page_config(
-    page_title="AI Finance Assistant",
-    page_icon="💰",
+    page_title="FinGo - Your Finance Assistant",
+    page_icon="",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -106,7 +106,7 @@ def get_workflow() -> FinanceWorkflow:
 # ─── Sidebar ──────────────────────────────────────────────────────────────────
 def render_sidebar():
     with st.sidebar:
-        st.markdown("## 💰 AI Finance Assistant")
+        st.markdown("## 💰 FinGo")
         st.markdown("*Democratizing Financial Literacy*")
         st.divider()
 
@@ -157,7 +157,7 @@ investment advice. Always consult a qualified financial advisor.
 def render_chat_tab():
     st.markdown("""
 <div class="main-header">
-    <h1>💰 AI Finance Assistant</h1>
+    <h1>💰 FinGo</h1>
     <p>Ask me anything about investing, markets, taxes, or financial planning</p>
 </div>
 """, unsafe_allow_html=True)
