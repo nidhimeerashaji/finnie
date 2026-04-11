@@ -16,7 +16,7 @@ market_data:
   alpha_vantage_base_url: https://www.alphavantage.co/query
 
 app:
-  title: AI Finance Assistant
+  title: FinGO
   port: 8501
   debug: false
   log_level: INFO
