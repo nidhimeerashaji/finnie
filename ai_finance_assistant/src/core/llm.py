@@ -3,6 +3,7 @@ Core LLM client setup using Anthropic Claude.
 """
 import os
 import anthropic
+from src.utils.helpers import get_env
 from typing import Optional
 import yaml
 
@@ -19,11 +20,10 @@ def load_config() -> dict:
 
 def get_claude_client() -> anthropic.Anthropic:
     """Create and return an Anthropic Claude client."""
-    api_key = os.getenv("ANTHROPIC_API_KEY")
+    api_key = get_env("ANTHROPIC_API_KEY")
     if not api_key:
         raise ValueError(
-            "ANTHROPIC_API_KEY environment variable not set. "
-            "Please set it in your .env file or environment."
+            "ANTHROPIC_API_KEY not set. Please set it in your .env file, Streamlit secrets, or environment."
         )
     return anthropic.Anthropic(api_key=api_key)
 

@@ -164,3 +164,22 @@ def classify_risk_profile(risk_score: int) -> dict:
             "stocks": 95, "bonds": 5, "cash": 0,
             "description": "Maximum growth potential with high volatility tolerance.",
         }
+
+
+
+
+def get_env(key: str) -> str:
+    """Retrieve a secret from Streamlit `st.secrets` first, then fall back to environment variables.
+
+    Returns an empty string if the key is not found.
+    This helper is intentionally lightweight and has no Streamlit import side-effects.
+    """
+    try:
+        # Import here to avoid requiring Streamlit at module import time for CLI/tests
+        import streamlit as _st
+        if hasattr(_st, "secrets") and key in _st.secrets:
+            return _st.secrets[key]
+    except Exception:
+        pass
+    import os as _os
+    return _os.getenv(key, "")
