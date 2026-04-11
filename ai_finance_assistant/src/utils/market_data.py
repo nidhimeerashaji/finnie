@@ -13,6 +13,7 @@ from datetime import datetime, timedelta
 import yfinance as yf
 import requests
 import pandas as pd
+from src.utils.helpers import get_env
 
 logger = logging.getLogger(__name__)
 
@@ -43,7 +44,8 @@ class MarketDataService:
     """
 
     def __init__(self):
-        self.alpha_vantage_key = os.getenv("ALPHA_VANTAGE_API_KEY", "")
+        # Prefer Streamlit secrets then environment variables
+        self.alpha_vantage_key = get_env("ALPHA_VANTAGE_API_KEY")
         self.alpha_vantage_base = "https://www.alphavantage.co/query"
 
     # ── Stock Quote ──────────────────────────────────────────────────────────

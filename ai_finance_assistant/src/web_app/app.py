@@ -16,7 +16,6 @@ import plotly.graph_objects as go
 from dotenv import load_dotenv
 
 load_dotenv()
-
 from src.workflow.router import FinanceWorkflow
 from src.utils.market_data import MarketDataService
 from src.utils.helpers import (
@@ -25,6 +24,7 @@ from src.utils.helpers import (
     calculate_future_value,
     calculate_monthly_savings_needed,
     classify_risk_profile,
+    get_env,
 )
 
 logging.basicConfig(level=logging.INFO)
@@ -110,15 +110,15 @@ def render_sidebar():
         st.markdown("*Democratizing Financial Literacy*")
         st.divider()
 
-        # API key status
-        api_key = os.getenv("ANTHROPIC_API_KEY", "")
+        # API key status (prefers Streamlit secrets, then environment)
+        api_key = get_env("ANTHROPIC_API_KEY")
         if api_key:
             st.success("✅ Claude API Connected")
         else:
             st.error("❌ ANTHROPIC_API_KEY not set")
-            st.info("Set your API key in the .env file")
+            st.info("Set your API key in the .env file or Streamlit secrets (secrets.toml)")
 
-        av_key = os.getenv("ALPHA_VANTAGE_API_KEY", "")
+        av_key = get_env("ALPHA_VANTAGE_API_KEY")
         if av_key:
             st.success("✅ Alpha Vantage Connected")
         else:
